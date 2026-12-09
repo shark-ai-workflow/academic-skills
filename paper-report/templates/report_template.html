@@ -23,8 +23,9 @@
     --ok-border: #bbf7d0;
     --ok-text: #166534;
     --highlight: #fef08a;
+    --highlight-cur: #f59e0b;
     --shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
-    --sidebar-w: 268px;
+    --sidebar-w: 274px;
     --font-scale: 1;
   }
   [data-theme="dark"] {
@@ -45,6 +46,7 @@
     --ok-border: #14532d;
     --ok-text: #86efac;
     --highlight: #854d0e;
+    --highlight-cur: #d97706;
     --shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
   }
   * { box-sizing: border-box; }
@@ -60,55 +62,89 @@
   #progress-bar {
     position: fixed; top: 0; left: 0; height: 3px; width: 0%;
     background: linear-gradient(90deg, #2563eb, #0d9488);
-    z-index: 1000;
+    z-index: 1000; transition: width 0.1s linear;
   }
   .topbar {
     position: sticky; top: 0; z-index: 200;
     display: flex; align-items: center; justify-content: space-between;
-    gap: 12px; padding: 10px 20px;
+    gap: 10px; padding: 9px 18px;
     background: var(--surface); border-bottom: 1px solid var(--border);
     box-shadow: var(--shadow); flex-wrap: wrap;
   }
-  .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
   .badge {
     padding: 3px 9px; font-size: 11.5px; font-weight: 700; border-radius: 999px;
     background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border);
-    white-space: nowrap;
+    white-space: nowrap; flex-shrink: 0;
   }
   .brand-title {
     font-weight: 700; font-size: 14.5px;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 460px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
   }
-  .toolbar-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .toolbar-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; flex-shrink: 0; }
   .icon-btn {
     border: 1px solid var(--border); background: var(--surface); color: var(--text);
     padding: 5px 10px; font-size: 12.5px; border-radius: 8px; cursor: pointer;
+    white-space: nowrap; flex-shrink: 0; line-height: 1.3;
   }
   .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
-  .search-input {
-    border: 1px solid var(--border); background: var(--surface-alt); color: var(--text);
-    padding: 5px 10px; border-radius: 8px; font-size: 12.5px; width: 175px; outline: none;
+  .search-group {
+    display: inline-flex; align-items: center; gap: 3px;
+    border: 1px solid var(--border); background: var(--surface-alt);
+    border-radius: 8px; padding: 2px 5px;
   }
-  .search-input:focus { border-color: var(--accent); background: var(--surface); }
+  .search-group:focus-within { border-color: var(--accent); background: var(--surface); }
+  .search-input {
+    border: none; background: transparent; color: var(--text);
+    padding: 3px 6px; font-size: 12.5px; width: 145px; outline: none;
+  }
+  .search-count {
+    font-size: 11.5px; color: var(--text-muted); padding: 0 4px;
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .search-nav-btn {
+    border: none; background: transparent; color: var(--text-muted);
+    cursor: pointer; padding: 2px 5px; border-radius: 5px; font-size: 12px; line-height: 1;
+  }
+  .search-nav-btn:hover { background: var(--surface-alt); color: var(--accent); }
 
   .layout { display: flex; max-width: 1460px; margin: 0 auto; align-items: flex-start; }
   .sidebar {
-    position: sticky; top: 54px; width: var(--sidebar-w); flex-shrink: 0;
-    height: calc(100vh - 54px); overflow-y: auto; padding: 18px 14px 30px;
+    position: sticky; top: 52px; width: var(--sidebar-w); flex-shrink: 0;
+    height: calc(100vh - 52px); overflow-y: auto; padding: 16px 14px 30px;
     border-right: 1px solid var(--border); background: var(--surface);
   }
   .sidebar.collapsed { display: none; }
   .toc-title {
     font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
-    color: var(--text-muted); margin: 0 0 10px 8px;
+    color: var(--text-muted); margin: 0 0 8px 8px;
   }
   .toc-item {
     display: block; text-decoration: none; color: var(--text-muted);
     padding: 6px 10px; border-radius: 7px; font-size: 13.2px; line-height: 1.45; margin-bottom: 2px;
+    border-left: 3px solid transparent; transition: background 0.15s, color 0.15s;
   }
   .toc-item:hover { background: var(--surface-alt); color: var(--accent); }
+  .toc-item.active {
+    background: var(--accent-soft); color: var(--accent); font-weight: 700;
+    border-left-color: var(--accent);
+  }
   .toc-l1 { font-weight: 700; color: var(--text); margin-top: 6px; }
-  .toc-l2 { padding-left: 22px; font-size: 12.6px; }
+  .toc-l2 { padding-left: 20px; font-size: 12.6px; }
+
+  .quick-index-sec {
+    margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border);
+  }
+  .quick-chips {
+    display: flex; flex-wrap: wrap; gap: 6px; padding: 0 4px;
+  }
+  .q-chip {
+    text-decoration: none; font-size: 11.8px; font-weight: 600;
+    padding: 3px 8px; border-radius: 6px;
+    background: var(--surface-alt); color: var(--text-muted);
+    border: 1px solid var(--border); transition: all 0.15s;
+  }
+  .q-chip:hover { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
 
   .main { flex: 1; min-width: 0; padding: 26px 36px 80px; max-width: 1120px; margin: 0 auto; }
 
@@ -162,11 +198,11 @@
   .card p:first-child { margin-top: 0; }
   .card p:last-child, .card ul:last-child, .card ol:last-child { margin-bottom: 0; }
   .card li { margin-bottom: 6px; }
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 16px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; align-items: start; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 16px; align-items: start; }
   .mini-card {
     background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
-    padding: 15px 17px; box-shadow: var(--shadow);
+    padding: 15px 17px; box-shadow: var(--shadow); height: 100%;
   }
   .mini-card h4 { margin: 0 0 8px; font-size: 15px; color: var(--accent); }
   .mini-card p, .mini-card ul { margin: 0; font-size: 14px; }
@@ -185,8 +221,10 @@
   .report-fig {
     margin: 20px 0; background: var(--surface); border: 1px solid var(--border);
     border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow);
+    scroll-margin-top: 72px;
   }
   .grid-2 .report-fig { margin: 0; }
+  .grid-2 .report-fig img { max-height: 360px; object-fit: contain; }
   .fig-top { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
   .fig-title-zh { font-weight: 700; font-size: 15px; }
   .fig-img-wrap {
@@ -216,6 +254,7 @@
   .table-wrap {
     background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
     padding: 14px 16px; margin: 16px 0; box-shadow: var(--shadow); overflow-x: auto;
+    scroll-margin-top: 72px;
   }
   table { width: 100%; border-collapse: collapse; font-size: 13.6px; line-height: 1.55; }
   th {
@@ -223,14 +262,27 @@
     border-bottom: 2px solid var(--accent); font-weight: 700; white-space: nowrap;
   }
   td { padding: 8px 11px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  td.nowrap-cell { white-space: nowrap; }
   tbody tr:hover { background: var(--accent-soft); }
   code {
     background: var(--surface-alt); border: 1px solid var(--border);
     padding: 1px 5px; border-radius: 4px; font-size: 0.9em;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
+  sup, sub { font-size: 0.74em; line-height: 0; }
 
   mark.search-hl { background: var(--highlight); color: inherit; padding: 0 2px; border-radius: 3px; }
+  mark.search-hl.current { background: var(--highlight-cur); color: #ffffff; outline: 2px solid var(--highlight-cur); }
+
+  #back-top {
+    position: fixed; right: 24px; bottom: 26px; z-index: 300;
+    border: 1px solid var(--accent-border); background: var(--surface); color: var(--accent);
+    padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700;
+    box-shadow: var(--shadow); cursor: pointer; display: none;
+  }
+  #back-top.show { display: inline-flex; align-items: center; gap: 4px; }
+  #back-top:hover { background: var(--accent); color: #fff; }
+
   #lightbox {
     display: none; position: fixed; inset: 0; z-index: 2000;
     background: rgba(15, 23, 42, 0.85); align-items: center; justify-content: center;
@@ -243,11 +295,24 @@
 
   @media (max-width: 980px) {
     .sidebar { display: none; }
-    .main { padding: 18px 16px 60px; }
-    .kpi-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .sidebar.mobile-open {
+      display: block; position: fixed; left: 0; top: 52px; bottom: 0;
+      z-index: 500; box-shadow: 4px 0 20px rgba(15, 23, 42, 0.2);
+    }
+    .main { padding: 16px 14px 64px; }
+    .hero { padding: 18px 16px; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .topbar { padding: 8px 12px; gap: 8px; }
+    .topbar .badge { display: none; }
+    .brand-title { font-size: 13.5px; }
+    .search-input { width: 105px; }
+    .btn-print-text { display: none; }
   }
   @media print {
-    .topbar, .sidebar, #progress-bar, #lightbox { display: none !important; }
+    .topbar, .sidebar, #progress-bar, #lightbox, #back-top { display: none !important; }
     .main { max-width: 100%; padding: 0; }
     .card, .report-fig, .table-wrap, .mini-card { break-inside: avoid; box-shadow: none; }
   }
@@ -263,19 +328,26 @@
     <span class="brand-title">{{TOPBAR_TITLE}}</span>
   </div>
   <div class="toolbar-controls">
-    <input type="search" id="search-box" class="search-input" placeholder="搜索报告关键词..." />
-    <button class="icon-btn" id="font-dec">A-</button>
-    <button class="icon-btn" id="font-inc">A+</button>
-    <button class="icon-btn" id="toggle-theme">🌙</button>
+    <div class="search-group">
+      <input type="search" id="search-box" class="search-input" placeholder="搜索报告关键词..." />
+      <span class="search-count" id="search-count">0/0</span>
+      <button class="search-nav-btn" id="search-prev" title="上一个">↑</button>
+      <button class="search-nav-btn" id="search-next" title="下一个">↓</button>
+    </div>
+    <button class="icon-btn" id="font-dec" title="缩小字号">A-</button>
+    <button class="icon-btn" id="font-inc" title="放大字号">A+</button>
+    <button class="icon-btn" id="toggle-theme" title="切换深浅色">🌙</button>
+    <button class="icon-btn" id="print-btn" title="打印或导出 PDF">🖨 <span class="btn-print-text">打印/PDF</span></button>
   </div>
 </header>
 
 <div class="layout">
   <aside class="sidebar" id="sidebar">
     <div class="toc-title">报告目录 / Outline</div>
-    <nav>
+    <nav id="toc-nav">
 {{TOC_HTML}}
     </nav>
+    <div id="quick-index-container"></div>
   </aside>
 
   <main class="main" id="main-content">
@@ -284,6 +356,7 @@
   </main>
 </div>
 
+<button id="back-top" title="返回顶部">↑ 顶部</button>
 <div id="lightbox"><img id="lightbox-img" src="" alt="放大预览" /></div>
 
 <script>
@@ -295,8 +368,22 @@
     root.setAttribute('data-theme', next);
     themeBtn.textContent = next === 'dark' ? '☀️' : '🌙';
   });
+
   const sidebar = document.getElementById('sidebar');
-  document.getElementById('toggle-toc').addEventListener('click', () => sidebar.classList.toggle('collapsed'));
+  document.getElementById('toggle-toc').addEventListener('click', () => {
+    if (window.innerWidth <= 980) {
+      sidebar.classList.toggle('mobile-open');
+    } else {
+      sidebar.classList.toggle('collapsed');
+    }
+  });
+  sidebar.addEventListener('click', e => {
+    if (e.target.closest('a') && window.innerWidth <= 980) {
+      sidebar.classList.remove('mobile-open');
+    }
+  });
+
+  document.getElementById('print-btn').addEventListener('click', () => window.print());
 
   let scale = 1.0;
   document.getElementById('font-inc').addEventListener('click', () => {
@@ -308,12 +395,65 @@
     root.style.setProperty('--font-scale', scale);
   });
 
+  // Auto-build Figure & Table quick-jump chips in sidebar
+  const main = document.getElementById('main-content');
+  const qContainer = document.getElementById('quick-index-container');
+  const figs = Array.from(main.querySelectorAll('.report-fig'));
+  const tbls = Array.from(main.querySelectorAll('.table-wrap'));
+  let qHtml = '';
+  if (figs.length) {
+    qHtml += '<div class="quick-index-sec"><div class="toc-title">插图索引 / Figures (' + figs.length + ')</div><div class="quick-chips">';
+    figs.forEach((f, idx) => {
+      if (!f.id) f.id = 'fig-anchor-' + (idx + 1);
+      const t = (f.querySelector('.fig-title-zh')?.textContent || '').match(/图\s*\d+/);
+      const lbl = t ? t[0].replace(/\s+/g, '') : ('图' + (idx + 1));
+      qHtml += '<a class="q-chip" href="#' + f.id + '">' + lbl + '</a>';
+    });
+    qHtml += '</div></div>';
+  }
+  if (tbls.length) {
+    qHtml += '<div class="quick-index-sec"><div class="toc-title">表格索引 / Tables (' + tbls.length + ')</div><div class="quick-chips">';
+    tbls.forEach((t, idx) => {
+      if (!t.id) t.id = 'tbl-anchor-' + (idx + 1);
+      qHtml += '<a class="q-chip" href="#' + t.id + '">表' + (idx + 1) + '</a>';
+    });
+    qHtml += '</div></div>';
+  }
+  if (qContainer && qHtml) qContainer.innerHTML = qHtml;
+
+  // Prevent awkward 1-char wraps in narrow numeric/date/status table cells
+  main.querySelectorAll('table td').forEach(td => {
+    const txt = td.textContent.trim();
+    if (txt.length > 0 && txt.length <= 13 && (/^[\d,\.\-\–\~\/\s%a-zA-Z]+(户|区|年|个|篇|组|条|分钟|小时|秒|Hz|MW|kW)?$/.test(txt) || /^(持续更新|开放|公开|受限|是|否|✓|✗|—|-)$/.test(txt))) {
+      td.classList.add('nowrap-cell');
+    }
+  });
+
+  // Reading progress bar + Back-to-top + TOC Scrollspy
   const bar = document.getElementById('progress-bar');
-  window.addEventListener('scroll', () => {
+  const backTop = document.getElementById('back-top');
+  const tocLinks = Array.from(document.querySelectorAll('#toc-nav a.toc-item'));
+  const targets = tocLinks.map(a => {
+    const id = (a.getAttribute('href') || '').replace(/^#/, '');
+    return { link: a, el: id ? document.getElementById(id) : null };
+  }).filter(x => x.el);
+
+  function onScroll() {
     const h = document.documentElement.scrollHeight - window.innerHeight;
     bar.style.width = h > 0 ? Math.min(100, (window.scrollY / h) * 100) + '%' : '0%';
-  }, { passive: true });
+    backTop.classList.toggle('show', window.scrollY > 420);
+    let active = targets[0];
+    for (const item of targets) {
+      if (item.el.getBoundingClientRect().top <= 120) active = item;
+    }
+    tocLinks.forEach(a => a.classList.remove('active'));
+    if (active) active.link.classList.add('active');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
+  // Lightbox
   const lb = document.getElementById('lightbox');
   const lbImg = document.getElementById('lightbox-img');
   document.querySelectorAll('.zoomable-img').forEach(img => {
@@ -322,17 +462,32 @@
   lb.addEventListener('click', () => lb.classList.remove('open'));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
 
+  // Search with counter & prev/next navigation
   const searchBox = document.getElementById('search-box');
-  const main = document.getElementById('main-content');
+  const searchCount = document.getElementById('search-count');
   let timer = null;
+  let marks = [];
+  let curIdx = -1;
+
   function clearHL() {
     main.querySelectorAll('mark.search-hl').forEach(m => {
       const p = m.parentNode; p.replaceChild(document.createTextNode(m.textContent), m); p.normalize();
     });
+    marks = [];
+    curIdx = -1;
+    searchCount.textContent = '0/0';
+  }
+  function focusMark(idx) {
+    if (!marks.length) return;
+    marks.forEach(m => m.classList.remove('current'));
+    curIdx = (idx + marks.length) % marks.length;
+    marks[curIdx].classList.add('current');
+    marks[curIdx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    searchCount.textContent = (curIdx + 1) + '/' + marks.length;
   }
   function doHL(term) {
     clearHL();
-    if (!term || term.length < 2) return;
+    if (!term || term.length < 1) return;
     const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT, null);
     const nodes = [];
     while (walker.nextNode()) {
@@ -340,7 +495,6 @@
       if (n.parentElement && !['SCRIPT','STYLE','MARK'].includes(n.parentElement.tagName)) nodes.push(n);
     }
     const lower = term.toLowerCase();
-    let first = null;
     nodes.forEach(node => {
       const val = node.nodeValue;
       let pos = val.toLowerCase().indexOf(lower);
@@ -352,7 +506,7 @@
           const mk = document.createElement('mark');
           mk.className = 'search-hl';
           mk.textContent = val.slice(pos, pos + term.length);
-          if (!first) first = mk;
+          marks.push(mk);
           frag.appendChild(mk);
           cur = pos + term.length;
           pos = val.toLowerCase().indexOf(lower, cur);
@@ -361,12 +515,20 @@
         node.parentNode.replaceChild(frag, node);
       }
     });
-    if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (marks.length) focusMark(0);
   }
   searchBox.addEventListener('input', () => {
     clearTimeout(timer);
-    timer = setTimeout(() => doHL(searchBox.value.trim()), 240);
+    timer = setTimeout(() => doHL(searchBox.value.trim()), 200);
   });
+  searchBox.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && marks.length) {
+      e.preventDefault();
+      focusMark(e.shiftKey ? curIdx - 1 : curIdx + 1);
+    }
+  });
+  document.getElementById('search-prev').addEventListener('click', () => focusMark(curIdx - 1));
+  document.getElementById('search-next').addEventListener('click', () => focusMark(curIdx + 1));
 })();
 </script>
 </body>

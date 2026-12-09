@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-paper-report Step 3: Deterministic HTML report builder + quality gate validator.
+wenxian-baogao Step 3: Deterministic HTML report builder + quality gate validator.
 Uses Python standard library ONLY (zero external dependencies).
 
 Supports two input modes:
@@ -43,6 +43,10 @@ def format_inline(text: str) -> str:
     s = re.sub(r"\*\*([^*]+?)\*\*", r"<strong>\1</strong>", s)
     # Italic *...* (avoid matching inside math/multiplication with spaces)
     s = re.sub(r"(?<!\*)\*([^\s*][^*]*?[^\s*]|[^\s*])\*(?!\*)", r"<em>\1</em>", s)
+    # Inline math superscript / subscript (e.g. δ^freq -> δ<sup>freq</sup>, x_{i,t} -> x<sub>i,t</sub>)
+    s = re.sub(r"([A-Za-z\u0370-\u03ff])\^\{([^}]+)\}", r"\1<sup>\2</sup>", s)
+    s = re.sub(r"([A-Za-z\u0370-\u03ff])\^([A-Za-z0-9,+-]+)", r"\1<sup>\2</sup>", s)
+    s = re.sub(r"([A-Za-z\u0370-\u03ff])_\{([^}]+)\}", r"\1<sub>\2</sub>", s)
     # Preserve explicit line breaks
     s = s.replace("\n", "<br/>")
     return s
@@ -335,7 +339,7 @@ def validate_data(data: dict[str, Any], fig_map: dict[str, dict[str, Any]], used
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Render paper-report standalone HTML report from JSON.")
+    parser = argparse.ArgumentParser(description="Render wenxian-baogao standalone HTML report from JSON.")
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--data", help="Single JSON file (report_data.json)")
     group.add_argument("--parts-dir", help="Directory containing modular JSON parts (00_hero.json, 01_*.json, ...)")

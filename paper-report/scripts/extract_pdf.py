@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-paper-report Step 1: Deterministic PDF / text extractor.
+wenxian-baogao Step 1: Deterministic PDF / text extractor.
 Splits an academic paper into:
   - chunks/chunk_001.txt ... (small reading-order text slices with [PDF p.X] tags)
   - figures/fig_*.png + figures/figures_manifest.json (auto-cropped high-DPI figures)
@@ -595,7 +595,7 @@ def build_chunks_and_sections(pages: list[dict[str, Any]], chunk_chars: int = 34
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Extract PDF/text into chunks and figures for paper-report.")
+    parser = argparse.ArgumentParser(description="Extract PDF/text into chunks and figures for wenxian-baogao.")
     parser.add_argument("input_path", help="Path to paper PDF, TXT, or MD file")
     parser.add_argument("--out", "-o", required=True, help="Working directory for extracted outputs")
     parser.add_argument("--chunk-chars", type=int, default=3400, help="Target max characters per text chunk (default: 3400)")
