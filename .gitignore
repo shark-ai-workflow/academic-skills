@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.DS_Store
+Thumbs.db
+*_work/
+*.html
+!paper-translation/templates/bilingual_template.html
+!paper-report/templates/report_template.html

@@ -1,0 +1,21 @@
+{
+  "chunk_id": "chunk_001",
+  "items": [
+    {
+      "id": "p_0001",
+      "section_id": "sec-i",
+      "type": "paragraph",
+      "pdf_page": 1,
+      "en": "Smart meters have been deployed around the globe during the past decade [1], [2].",
+      "zh": "过去十年间，智能电表已在全球范围内广泛部署 [1], [2]。"
+    },
+    {
+      "id": "p_0002",
+      "section_id": "sec-i-c",
+      "type": "list_item",
+      "pdf_page": 3,
+      "en": "Customer Behavior Trials: The CER in Ireland launched a smart metering project [25].",
+      "zh": "Customer Behavior Trials（爱尔兰 CER 用户行为试验数据集）：爱尔兰监管机构 CER 发起了智能电表试验项目 [25]。"
+    }
+  ]
+}

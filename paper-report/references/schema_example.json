@@ -1,0 +1,165 @@
+{
+  "hero": {
+    "page_title": "文献阅读报告：论文中文简称（第一作者 et al., 期刊 年份）",
+    "topbar_badge": "文献阅读报告 · 组会/科研精读",
+    "topbar_title": "FirstAuthor et al. (Journal Year) 论文中文简称",
+    "kicker": "JOURNAL NAME · VOL. X, NO. Y · MONTH YEAR · pp. 1–12 · DOI: 10.xxxx/xxxx",
+    "title_zh": "论文完整中文标题",
+    "title_en": "Full Original English Title of the Paper",
+    "tldr": "用 2–3 句话高度凝练本文的研究背景、核心方法/框架与最关键成果，支持 **加粗强调**。",
+    "kpis": [
+      { "num": "3 大模块", "label": "核心框架/创新点概览" },
+      { "num": "4 个数据集", "label": "基准测试与开源数据规模" },
+      { "num": "+12.4%", "label": "代表性定量指标提升" },
+      { "num": "5 项挑战", "label": "开放问题与未来方向" }
+    ],
+    "meta_lines": [
+      { "label": "作者与单位", "value": "Author A, Author B（单位名称）" },
+      { "label": "论文类型与定位", "value": "方法型论文 / 高被引综述，适合作为 XX 方向入门与实验基线" },
+      { "label": "研究边界（Scope）", "value": "明确适用条件与排除范围（详见 Sec. I-B，PDF p. 2）" }
+    ]
+  },
+  "sections": [
+    {
+      "id": "sec-bg",
+      "toc_title": "1. 研究背景与核心问题",
+      "title": "1. 研究背景与核心问题",
+      "loc_tag": "Sec. I · pp. 1–3",
+      "blocks": [
+        {
+          "type": "card",
+          "title": "核心痛点与研究动机：",
+          "bullets": [
+            "**痛点一**：具体背景事实与定量数据（PDF p. 1）。",
+            "**痛点二**：现有方法的局限性与本文切入点（PDF p. 2）。"
+          ]
+        },
+        {
+          "type": "subheading",
+          "id": "sec-bg-fig",
+          "toc_title": "1.1 核心现象与总体架构",
+          "title": "1.1 核心现象与总体架构",
+          "loc_tag": "Sec. I-A · p. 2"
+        },
+        {
+          "type": "paragraph",
+          "text": "正文解读段落，可包含 **加粗关键词** 与 *英文期刊名*。"
+        },
+        {
+          "type": "figure_grid",
+          "columns": 2,
+          "figures": [
+            {
+              "fig_id": "fig_1",
+              "loc_tag": "Sec. I-A · p. 2",
+              "title_zh": "图 1：中文图题",
+              "caption_en": "Fig. 1. Original English caption.",
+              "read": "横轴含义、纵轴含义、曲线/色块图例拆解。",
+              "takeaway": "从图中提炼出的核心科学发现或组会展示要点。"
+            },
+            {
+              "fig_id": "fig_2",
+              "loc_tag": "Sec. I-A · p. 2",
+              "title_zh": "图 2：中文图题",
+              "caption_en": "Fig. 2. Original English caption.",
+              "read": "图内模块流程与关键数据说明。",
+              "takeaway": "精读批注。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-methods",
+      "toc_title": "2. 核心方法与实验对比",
+      "title": "2. 核心方法与实验对比",
+      "loc_tag": "Sec. II–IV · pp. 3–9",
+      "blocks": [
+        {
+          "type": "figure",
+          "fig_id": "fig_3",
+          "loc_tag": "Sec. II · p. 4",
+          "title_zh": "图 3：单栏宽图示例（适合总框架/分类树）",
+          "caption_en": "Fig. 3. Overall framework.",
+          "read": "自左向右各模块输入输出与算法组件说明。",
+          "takeaway": "这是全文总纲图，组会 PPT 建议直接引用。"
+        },
+        {
+          "type": "table",
+          "headers": ["方法/子任务", "核心技术路线", "代表性模型/结果", "优势与局限"],
+          "rows": [
+            ["**方法 A**", "技术路径说明", "指标与对比数据", "优点与现存瓶颈"],
+            ["**方法 B**", "技术路径说明", "指标与对比数据", "优点与现存瓶颈"]
+          ]
+        },
+        {
+          "type": "mini_cards",
+          "columns": 3,
+          "items": [
+            { "title": "① 关键发现一", "bullets": ["**要点 A**：具体数据与结论。", "**要点 B**：消融实验结论。"] },
+            { "title": "② 关键发现二", "bullets": ["**要点 A**：对比基线优势。", "**要点 B**：边界条件。"] },
+            { "title": "③ 关键发现三", "text": "也可直接用整段文字呈现简洁卡片。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-limits",
+      "toc_title": "3. 结论边界与局限性",
+      "title": "3. 结论边界与局限性",
+      "loc_tag": "Sec. V · pp. 9–10",
+      "blocks": [
+        {
+          "type": "callout",
+          "style": "warn",
+          "title": "结论边界与方法论反思：",
+          "text": "客观列出本文适用前提、排除范围与潜在局限性。"
+        },
+        {
+          "type": "card",
+          "ordered": [
+            "**挑战一**：具体说明。",
+            "**挑战二**：具体说明。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-repro",
+      "toc_title": "4. 复现切入点与组会启发",
+      "title": "4. 复现切入点与组会启发",
+      "blocks": [
+        {
+          "type": "callout",
+          "style": "ok",
+          "title": "推荐的复现与跟进路径：",
+          "text": "结合论文开源数据集、核心模块与未解痛点，建议优先切入以下方向。"
+        },
+        {
+          "type": "mini_cards",
+          "columns": 2,
+          "items": [
+            { "title": "路径 1：基准数据集与基线复现", "text": "说明公开数据集与复现步骤。" },
+            { "title": "路径 2：方法改进切入点", "text": "指出可替换的骨干网络、损失函数或场景扩展。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-locator",
+      "toc_title": "5. 原文章节与页码定位表",
+      "title": "5. 可回查的原文章节与页码定位表",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": ["报告主题", "对应原文章节", "原文页码（PDF 页 / 期刊页）", "关键图表与表格"],
+          "rows": [
+            ["摘要与研究背景", "Abstract, Sec. I", "PDF p. 1–2", "Fig. 1, Fig. 2"],
+            ["核心方法与实验", "Sec. II–IV", "PDF p. 3–9", "Fig. 3, Table I"],
+            ["局限性与结论", "Sec. V", "PDF p. 9–10", "—"]
+          ]
+        }
+      ]
+    }
+  ]
+}
